@@ -56,6 +56,9 @@ public:
     NODELETE static bool isInsideLineClampContainer(const RenderObject&);
     // Whether the continue value of the block container hides the content after the clamp point.
     NODELETE static bool shouldDiscardOverflow(const RenderBlock&);
+    // The number of line boxes in the block formatting context of the block container through the one that gets the block ellipsis at a region
+    // break at the block-axis position, if a line box immediately precedes the break and the block ellipsis is not no-ellipsis.
+    static std::optional<size_t> blockEllipsisLineCount(const RenderBlockFlow&, LayoutUnit regionBreakLogicalTop);
     // Floats of a line-clamp container are clipped to its block-end content edge (and nowhere else). The clip rect is in the renderer's coordinates.
     static std::optional<LayoutRect> blockEndClipRect(const RenderBox& floatBox, const RenderElement&);
     static void setIsForcedHidden(RenderElement&, bool);
