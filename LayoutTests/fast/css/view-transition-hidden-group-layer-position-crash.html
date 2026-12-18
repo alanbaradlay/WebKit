@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+@view-transition { navigation: auto; }
+html { content-visibility: auto; }
+html, body, div { container: c0 / inline-size; }
+</style>
+</head>
+<body>
+<div>text</div>
+<script>
+window.testRunner?.dumpAsText();
+window.testRunner?.waitUntilDone();
+
+onload = () => {
+    if (!location.search) {
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            location.href = location.pathname + "?second";
+        }));
+        return;
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        document.body.textContent = "PASS if no crash.";
+        window.testRunner?.notifyDone();
+    }));
+};
+</script>
+</body>
+</html>

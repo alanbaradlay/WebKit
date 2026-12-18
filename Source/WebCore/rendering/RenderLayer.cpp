@@ -1849,8 +1849,10 @@ void RenderLayer::updateAlwaysIncludedInZOrderLists()
             updateAncestorChainHasAlwaysIncludedInZOrderListsDescendants();
         else
             dirtyAncestorChainHasAlwaysIncludedInZOrderListsDescendants();
-        if (!hasVisibleContent() && !isNormalFlowOnly())
+        if (!hasVisibleContent() && !isNormalFlowOnly()) {
+            setNeedsPositionUpdate();
             dirtyHiddenStackingContextAncestorZOrderLists();
+        }
     }
 }
 
